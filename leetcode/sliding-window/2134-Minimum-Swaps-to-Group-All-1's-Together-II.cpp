@@ -20,7 +20,7 @@ public:
         }
         int ans=cnt1-cnt , l=0;
 
-        for(int i=cnt1;i<2*n;i++){
+        for(int i=cnt1; i<n+cnt1 ;i++){
            if(v[i%n]==1){
              cnt++;
            }
