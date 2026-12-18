@@ -6,7 +6,7 @@ public:
         if (n >= v.size()) return 0;
         if(dp[n]==-1){
             
-            dp[n]= max(solve(v,dp,n+1) , v[n][0]+ ((v[n][1]+1<=v.size()-1)? solve(v,dp,n+v[n][1]+1):0));
+            dp[n]= max(solve(v,dp,n+1) , v[n][0]+ solve(v,dp,n+v[n][1]+1) );
         }
          return dp[n];
     }
