@@ -4,7 +4,7 @@ public:
      long long solve(vector<vector<int>>&v ,vector<vector<long long>>&dp ,int n, int m){
         
         if(n==0&&m==0) return v[n][m];
-        if((n<0||m<0)|| m>=v[n].size() ) return INT_MAX;
+        if(n<0||m<0||m>=v[n].size() ) return INT_MAX;
 
         if(dp[n][m]==-1){
             dp[n][m]= v[n][m] + min(solve(v,dp,n-1,m),solve(v,dp,n-1,m-1));
