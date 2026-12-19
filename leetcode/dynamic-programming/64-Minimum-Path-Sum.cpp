@@ -3,11 +3,11 @@ public:
 
     int solve(vector<vector<int>>&v ,vector<vector<int>>&dp ,int n, int m){
         
-        if(n==0&&m==0){
-            return dp[n][m]=v[n][m];
-        }
+        if(n==0&&m==0) return v[n][m];
+        if(n<0||m<0) return INT_MAX;
+
         if(dp[n][m]==-1){
-            dp[n][m]= v[n][m] + min((n-1>=0)?solve(v,dp,n-1,m):INT_MAX , (m-1>=0)?solve(v,dp,n,m-1):INT_MAX);
+            dp[n][m]= v[n][m] + min(solve(v,dp,n-1,m),solve(v,dp,n,m-1));
         }
         return dp[n][m];  
     }
