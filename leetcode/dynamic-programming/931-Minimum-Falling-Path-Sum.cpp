@@ -4,7 +4,6 @@ public:
     long long solve(vector<vector<int>>&v ,vector<vector<long long>>&dp ,int n, int m){
         
         if(n==v.size()-1) return v[n][m];
-        if(n<0 || m<0 || n>=v.size() || m>=v[0].size()) return 0;
 
         if(dp[n][m]==LLONG_MIN){
 
