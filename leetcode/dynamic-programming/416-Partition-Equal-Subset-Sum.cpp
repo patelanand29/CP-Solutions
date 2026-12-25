@@ -11,8 +11,7 @@ public:
         vector<int> a(n + 1);
         for (int i = 1; i <= n; i++) a[i] = nums[i - 1];
 
-        int INF = 1e6 + 7;
-        vector<int> dp(sum + 1, INF);
+        vector<int> dp(sum + 1, -1);
         dp[0] = 0;
         dp[a[1]] = 1;
 
@@ -23,7 +22,7 @@ public:
             nw.clear();
             for (int p : old) {
                 for (int x : {p + a[i - 1], M + a[i] - p}) {
-                    while (x >= a[i] && x <= M + a[i] && dp[x] == INF && dp[x - a[i]] < i) {
+                    while (x >= a[i] && x <= M + a[i] && dp[x] == -1 && dp[x - a[i]] != -1 && dp[x - a[i]] < i) {
                         nw.push_back(x);
                         dp[x] = i;
                         x += a[i - 1];
@@ -34,6 +33,6 @@ public:
             M += a[i];
         }
 
-        return dp[sum / 2] != INF;
+        return dp[sum / 2] != -1;
     }
 };
