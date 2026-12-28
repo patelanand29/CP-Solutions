@@ -20,7 +20,7 @@ public:
         for(int i=0;i<n;i++){
             for(int j=i;j<n;j++){
                 solve(s,dp,i,j);
-                if(dp[i][j] && j-i+1>ans){
+                if(dp[i][j]==1 && j-i+1>ans){
                     ans=max(ans,j-i+1);
                     start=i;
                 }
